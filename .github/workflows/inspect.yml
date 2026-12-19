@@ -1,0 +1,22 @@
+name: Kernel details
+on: push
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Kernel details
+        run: |
+          echo "=== Kernel details ==="
+          uname -a
+          echo
+          echo "=== Repository files ==="
+          ls -la
+
+      - name: Count repository files
+        run: |
+          COUNT=$(git ls-files | wc -l)
+          echo "This repository contains $COUNT files."
